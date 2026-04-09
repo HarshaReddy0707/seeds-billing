@@ -1,0 +1,267 @@
+{
+  "info": {
+    "name": "Venkata Sai Seeds - Billing System API",
+    "description": "Complete API collection for the Seeds Shop Billing System.\nBase URL: http://localhost:8080/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" }
+  ],
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "1. Add Product (Paddy Seeds)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"englishName\": \"Paddy Seeds BPT 5204\",\n  \"teluguName\": \"వరి విత్తనాలు BPT 5204\",\n  \"lotNo\": \"0811\",\n  \"variety\": \"BPT 5204\",\n  \"companyName\": \"Mahyco\",\n  \"sellingPrice\": 800.00,\n  \"stockQuantity\": 500\n}"
+            }
+          }
+        },
+        {
+          "name": "2. Add Product (Paddy NLR)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"englishName\": \"Paddy Seeds NLR 34449\",\n  \"teluguName\": \"వరి విత్తనాలు NLR 34449\",\n  \"lotNo\": \"0915\",\n  \"variety\": \"NLR 34449\",\n  \"companyName\": \"Rasi Seeds\",\n  \"sellingPrice\": 950.00,\n  \"stockQuantity\": 300\n}"
+            }
+          }
+        },
+        {
+          "name": "3. Add Product (Sunflower)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"englishName\": \"Sunflower Seeds NS-6446\",\n  \"teluguName\": \"పొద్దుతిరుగుడు విత్తనాలు\",\n  \"lotNo\": \"1023\",\n  \"variety\": \"NS-6446\",\n  \"companyName\": \"Mahyco\",\n  \"sellingPrice\": 650.00,\n  \"stockQuantity\": 200\n}"
+            }
+          }
+        },
+        {
+          "name": "4. Get All Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "5. Get Product by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/1"
+          }
+        },
+        {
+          "name": "6. Search Products (English)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/search?q=paddy",
+              "query": [{ "key": "q", "value": "paddy" }]
+            }
+          }
+        },
+        {
+          "name": "7. Search Products (Telugu)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/search?q=వరి",
+              "query": [{ "key": "q", "value": "వరి" }]
+            }
+          }
+        },
+        {
+          "name": "8. Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/products/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"englishName\": \"Paddy Seeds BPT 5204\",\n  \"teluguName\": \"వరి విత్తనాలు BPT 5204\",\n  \"lotNo\": \"0811\",\n  \"variety\": \"BPT 5204\",\n  \"companyName\": \"Mahyco\",\n  \"sellingPrice\": 850.00,\n  \"stockQuantity\": 500\n}"
+            }
+          }
+        },
+        {
+          "name": "9. Update Stock Only",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/products/1/stock?quantity=750",
+              "query": [{ "key": "quantity", "value": "750" }]
+            }
+          }
+        },
+        {
+          "name": "10. Delete Product",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/products/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Billing",
+      "item": [
+        {
+          "name": "1. Create Bill - Farmer (CASH) - Single Item",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/bills",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"రంగారావు\",\n  \"village\": \"తిరువూరు\",\n  \"mobileNumber\": \"9876543210\",\n  \"customerType\": \"FARMER\",\n  \"paymentType\": \"CASH\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 47\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "2. Create Bill - Farmer (CASH) - Multiple Items",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/bills",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"సుబ్బారావు\",\n  \"village\": \"నూజివీడు\",\n  \"mobileNumber\": \"8765432109\",\n  \"customerType\": \"FARMER\",\n  \"paymentType\": \"CASH\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 20\n    },\n    {\n      \"productId\": 2,\n      \"quantity\": 10\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "3. Create Bill - Farmer (CREDIT)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/bills",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Krishna Rao\",\n  \"village\": \"Rasi\",\n  \"mobileNumber\": \"7654321098\",\n  \"customerType\": \"FARMER\",\n  \"paymentType\": \"CREDIT\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 100\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "4. Create Bill - Dealer (with GST)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/bills",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Srinivas Seeds Pvt Ltd\",\n  \"village\": \"Vijayawada\",\n  \"mobileNumber\": \"9988776655\",\n  \"customerType\": \"DEALER\",\n  \"gstNumber\": \"37AABCS1234A1Z5\",\n  \"paymentType\": \"CASH\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 200\n    },\n    {\n      \"productId\": 2,\n      \"quantity\": 150\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "5. Create Bill - With Price Override (Dealer Discount)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/bills",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Ramu Agencies\",\n  \"village\": \"Eluru\",\n  \"mobileNumber\": \"9911223344\",\n  \"customerType\": \"DEALER\",\n  \"gstNumber\": \"37BBBCD5678B2Y6\",\n  \"paymentType\": \"CREDIT\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 100,\n      \"priceOverride\": 750.00\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "6. Get Bill by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bills/1"
+          }
+        },
+        {
+          "name": "7. Get Bill by Invoice Number",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bills/invoice/VSS-2024-000001"
+          }
+        },
+        {
+          "name": "8. Get Bills by Date",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bills/date/2024-04-09"
+          }
+        },
+        {
+          "name": "9. Get Bills by Customer Mobile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bills/customer/9876543210"
+          }
+        },
+        {
+          "name": "10. Daily Report - Today",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bills/report/daily"
+          }
+        },
+        {
+          "name": "11. Daily Report - Specific Date",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/bills/report/daily?date=2024-04-09",
+              "query": [{ "key": "date", "value": "2024-04-09" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error Cases (Validation Tests)",
+      "item": [
+        {
+          "name": "ERR: Create Bill - Dealer without GST",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/bills",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Some Dealer\",\n  \"customerType\": \"DEALER\",\n  \"paymentType\": \"CASH\",\n  \"items\": [{ \"productId\": 1, \"quantity\": 10 }]\n}"
+            }
+          }
+        },
+        {
+          "name": "ERR: Create Bill - Insufficient Stock",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/bills",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Test Customer\",\n  \"customerType\": \"FARMER\",\n  \"paymentType\": \"CASH\",\n  \"items\": [{ \"productId\": 1, \"quantity\": 99999 }]\n}"
+            }
+          }
+        },
+        {
+          "name": "ERR: Create Bill - Empty Items",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/bills",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Test\",\n  \"customerType\": \"FARMER\",\n  \"paymentType\": \"CASH\",\n  \"items\": []\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
